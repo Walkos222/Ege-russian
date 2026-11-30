@@ -6,10 +6,10 @@
     <title>ЕГЭ.Русский Про</title>
     <style>
         body { font-family: 'Segoe UI', sans-serif; background: #f4f6fb; color: #1e293b; margin: 0; }
-        .header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 6%; display: flex; justify-content: space-between; align-items: center; }
+        .header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         .logo { font-size: 22px; font-weight: 800; }
         .logo span { color: #4f46e5; }
-        .metrics { display: flex; gap: 10px; }
+        .metrics { display: flex; gap: 10px; flex-wrap: wrap; }
         .badge { background: #f4f6fb; border: 1px solid #e2e8f0; padding: 6px 14px; border-radius: 50px; font-size: 14px; font-weight: 600; }
         .nav-tabs { display: flex; justify-content: center; gap: 10px; padding: 25px 15px 5px; flex-wrap: wrap; }
         .tab { background: #fff; color: #64748b; border: 1px solid #e2e8f0; padding: 12px 20px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
@@ -51,34 +51,23 @@
             <div class="badge">⏱ <span id="timerDisplay">00:00</span></div>
         </div>
     </header>
+
     <nav class="nav-tabs">
         <button class="tab active" onclick="openTab('stress', this)">🗣 Задание 4: Ударения</button>
         <button class="tab" onclick="openTab('paronyms', this)">⚖️ Задание 5: Паронимы</button>
         <button class="tab" onclick="openTab('ortho', this)">✍️ Задания 9–12: Орфография</button>
         <button class="tab" onclick="openTab('tropes', this)">🎭 Задание 22: Средства выразительности</button>
-    
-
         <button class="tab" onclick="openTab('mistakes', this)">🚨 Мои ошибки (<span id="mistakesCount">0</span>)</button>
     </nav>
+
     <main class="main-wrap">
-        <section         <section id="tab-tropes" class="panel">
-            <div class="task-header">
-                <span class="tag">ФИПИ • Изобразительно-выразительные средства (формат 3×5)</span>
-                <h2>Установи соответствие между предложениями и средствами выразительности</h2>
-            </div>
-            <div id="tropesContainer"></div>
-            <div id="tropesHint" class="rule-box hidden"></div>
-            <div class="actions" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-                <button class="btn-next" style="background:#16a34a;" onclick="checkTropes()">✅ Проверить ответы</button>
-                <button class="btn-next" onclick="nextTropes()">Следующее задание →</button>
-            </div>
-        </section>
-id="tab-stress" class="panel active">
+        <section id="tab-stress" class="panel active">
             <div class="task-header"><span class="tag">ФИПИ • Орфоэпия</span><h2>Нажми на ударную гласную букву в слове</h2></div>
             <div class="word-stage" id="stressWordContainer"></div>
             <div id="stressHint" class="rule-box hidden"></div>
             <div class="actions"><button class="btn-next" onclick="nextStress()">Следующее слово →</button></div>
         </section>
+
         <section id="tab-paronyms" class="panel">
             <div class="task-header"><span class="tag">ФИПИ • Лексика</span><h2>Выбери подходящий по смыслу пароним</h2></div>
             <div class="sentence-card" id="paronymSentence"></div>
@@ -86,6 +75,7 @@ id="tab-stress" class="panel active">
             <div id="paronymHint" class="rule-box hidden"></div>
             <div class="actions"><button class="btn-next" onclick="nextParonym()">Следующее предложение →</button></div>
         </section>
+
         <section id="tab-ortho" class="panel">
             <div class="task-header"><span class="tag">ФИПИ • Орфография</span><h2>Какая буква пропущена в слове?</h2></div>
             <div class="ortho-word" id="orthoWord"></div>
@@ -93,12 +83,24 @@ id="tab-stress" class="panel active">
             <div id="orthoHint" class="rule-box hidden"></div>
             <div class="actions"><button class="btn-next" onclick="nextOrtho()">Следующее слово →</button></div>
         </section>
+
+        <section id="tab-tropes" class="panel">
+            <div class="task-header"><span class="tag">ФИПИ • Изобразительно-выразительные средства (формат 3×5)</span><h2>Установи соответствие между предложениями и средствами выразительности</h2></div>
+            <div id="tropesContainer"></div>
+            <div id="tropesHint" class="rule-box hidden"></div>
+            <div class="actions" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn-next" style="background:#16a34a;" onclick="checkTropes()">✅ Проверить ответы</button>
+                <button class="btn-next" onclick="nextTropes()">Следующее задание →</button>
+            </div>
+        </section>
+
         <section id="tab-mistakes" class="panel">
             <div class="task-header"><span class="tag">Разбор</span><h2>Слова с ошибками</h2></div>
             <div id="mistakesList"></div>
             <button class="btn-next" style="background:#64748b; margin-top:15px;" onclick="clearMistakes()">🧹 Очистить ошибки</button>
         </section>
     </main>
+
     <script src="words.js"></script>
     <script src="app.js"></script>
 </body>
