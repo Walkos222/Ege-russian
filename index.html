@@ -55,10 +55,25 @@
         <button class="tab active" onclick="openTab('stress', this)">🗣 Задание 4: Ударения</button>
         <button class="tab" onclick="openTab('paronyms', this)">⚖️ Задание 5: Паронимы</button>
         <button class="tab" onclick="openTab('ortho', this)">✍️ Задания 9–12: Орфография</button>
+        <button class="tab" onclick="openTab('tropes', this)">🎭 Задание 22: Средства выразительности</button>
+    
+
         <button class="tab" onclick="openTab('mistakes', this)">🚨 Мои ошибки (<span id="mistakesCount">0</span>)</button>
     </nav>
     <main class="main-wrap">
-        <section id="tab-stress" class="panel active">
+        <section         <section id="tab-tropes" class="panel">
+            <div class="task-header">
+                <span class="tag">ФИПИ • Изобразительно-выразительные средства (формат 3×5)</span>
+                <h2>Установи соответствие между предложениями и средствами выразительности</h2>
+            </div>
+            <div id="tropesContainer"></div>
+            <div id="tropesHint" class="rule-box hidden"></div>
+            <div class="actions" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn-next" style="background:#16a34a;" onclick="checkTropes()">✅ Проверить ответы</button>
+                <button class="btn-next" onclick="nextTropes()">Следующее задание →</button>
+            </div>
+        </section>
+id="tab-stress" class="panel active">
             <div class="task-header"><span class="tag">ФИПИ • Орфоэпия</span><h2>Нажми на ударную гласную букву в слове</h2></div>
             <div class="word-stage" id="stressWordContainer"></div>
             <div id="stressHint" class="rule-box hidden"></div>

@@ -137,5 +137,94 @@ function renderMistakes() {
 function clearMistakes() { mistakes = []; localStorage.setItem("ege_m", "[]"); document.getElementById("mistakesCount").innerText = "0"; renderMistakes(); }
 
 document.getElementById("mistakesCount").innerText = mistakes.length;
-renderStress(); renderParonym(); renderOrtho();
+let iT = 0;
+
+function renderTropes() {
+    locked = false;
+    const item = tropesDB.at(iT);
+    const box = document.getElementById("tropesContainer");
+    const hint = document.getElementById("tropesHint");
+    box.innerHTML = "";
+    hint.classList.add("hidden");
+
+    item.sentences.forEach(function(sent, idx) {
+        const row = document.createElement("div");
+        row.style.cssText = "background:#f4f6fb; padding:16px; border-radius:12px; margin-bottom:12px; border:2px solid #e2e8f0;";
+        
+        const p = document.createElement("p");
+        p.style.cssText = "font-size:16px; margin-bottom:10px; line-height:1.5;";
+        p.innerText = sent.text;
+
+        const sel = document.createElement("select");
+        sel.id = "tropeSel_" + idx;
+        sel.style.cssText = "width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:15px; font-weight:600; background:#fff;";
+        
+        const defOpt = document.createElement("option");
+        defOpt.value = "";
+        defOpt.innerText = "— Выбери средство выразительности —";
+        sel.appendChild(defOpt);
+
+        item.options.forEach(function(optName) {
+            const o = document.createElement("option");
+            o.value = optName;
+            o.innerText = optName;
+            sel.appendChild(o);
+        });
+
+        row.appendChild(p);
+        row.appendChild(sel);
+        box.appendChild(row);
+    });
+}
+
+function checkTropes() {
+    if (locked) return;
+    const item = tropesDB.at(iT);
+    const selects = [0, 1, 2].map(function(i) { return document.getElementById("tropeSel_" + i); });
+
+    if (selects.some(function(s) { return !s.value; })) {
+        alert("Выбери ответы для всех трёх предложений!");
+        return;
+    }
+
+    locked = true;
+    let allRight = true;
+
+    item.sentences.forEach(function(sent, idx) {
+        const sel = selects.at(idx);
+        const card = sel.parentElement;
+        sel.disabled = true;
+
+        if (sel.value === sent.answer) {
+            card.style.background = "#dcfce7";
+            card.style.borderColor = "#16a34a";
+        } else {
+            allRight = false;
+            card.style.background = "#fee2e2";
+            card.style.borderColor = "#dc2626";
+            const fix = document.createElement("div");
+            fix.style.cssText = "color:#dc2626; font-weight:700; font-size:14px; margin-top:6px;";
+            fix.innerText = "Правильно: " + sent.answer;
+            card.appendChild(fix);
+        }
+    });
+
+    const hint = document.getElementById("tropesHint");
+    if (allRight) {
+        hint.innerHTML = "✅ <strong>Идеально! Все 3 предложения определены верно.</strong><br>" + item.rule;
+        stat(true);
+    } else {
+        hint.innerHTML = "❌ <strong>Есть ошибки. Разбор:</strong><br>" + item.rule;
+        stat(false, "Задание 22 (Средства выразительности)", item.rule);
+    }
+    hint.classList.remove("hidden");
+}
+
+function nextTropes() {
+    iT = (iT + 1) % tropesDB.length;
+    renderTropes();
+}
+
+renderStress(); renderParonym(); renderOrtho(); renderTropes();
+
 
