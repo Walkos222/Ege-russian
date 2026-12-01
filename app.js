@@ -1,5 +1,5 @@
 const vowels = "аеёиоуыэюя";
-let solved = 0, ok = 0, iS = 0, iP = 0, iO = 0, locked = false;
+let solved = 0, ok = 0, iS = 0, iP = 0, iO = 0, iT = 0, locked = false;
 let mistakes = JSON.parse(localStorage.getItem("ege_m")) || [];
 let sec = 0;
 
@@ -128,17 +128,6 @@ function renderOrtho() {
 }
 function nextOrtho() { iO = (iO + 1) % orthoDB.length; renderOrtho(); }
 
-function renderMistakes() {
-    const list = document.getElementById("mistakesList");
-    list.innerHTML = mistakes.length ? mistakes.map(function(m) {
-        return "<div class='mistake-item'><b>" + m.t + "</b><p style='margin-top:4px;font-size:14px;'>" + m.r + "</p></div>";
-    }).join("") : "<p style='text-align:center;color:#64748b;'>Ошибок пока нет!</p>";
-}
-function clearMistakes() { mistakes = []; localStorage.setItem("ege_m", "[]"); document.getElementById("mistakesCount").innerText = "0"; renderMistakes(); }
-
-document.getElementById("mistakesCount").innerText = mistakes.length;
-let iT = 0;
-
 function renderTropes() {
     locked = false;
     const item = tropesDB.at(iT);
@@ -147,13 +136,15 @@ function renderTropes() {
     box.innerHTML = "";
     hint.classList.add("hidden");
 
+    const letters = Array.of("А", "Б", "В", "Г", "Д");
+
     item.sentences.forEach(function(sent, idx) {
         const row = document.createElement("div");
         row.style.cssText = "background:#f4f6fb; padding:16px; border-radius:12px; margin-bottom:12px; border:2px solid #e2e8f0;";
         
         const p = document.createElement("p");
         p.style.cssText = "font-size:16px; margin-bottom:10px; line-height:1.5;";
-        p.innerText = sent.text;
+        p.innerHTML = "<strong>" + letters.at(idx) + ")</strong> " + sent.text;
 
         const sel = document.createElement("select");
         sel.id = "tropeSel_" + idx;
@@ -161,13 +152,13 @@ function renderTropes() {
         
         const defOpt = document.createElement("option");
         defOpt.value = "";
-        defOpt.innerText = "— Выбери средство выразительности —";
+        defOpt.innerText = "— Выбери средство выразительности (1–9) —";
         sel.appendChild(defOpt);
 
-        item.options.forEach(function(optName) {
+        item.options.forEach(function(optName, optIdx) {
             const o = document.createElement("option");
             o.value = optName;
-            o.innerText = optName;
+            o.innerText = (optIdx + 1) + ") " + optName;
             sel.appendChild(o);
         });
 
@@ -180,10 +171,10 @@ function renderTropes() {
 function checkTropes() {
     if (locked) return;
     const item = tropesDB.at(iT);
-    const selects = [0, 1, 2].map(function(i) { return document.getElementById("tropeSel_" + i); });
+    const selects = Array.of(0, 1, 2, 3, 4).map(function(i) { return document.getElementById("tropeSel_" + i); });
 
-    if (selects.some(function(s) { return !s.value; })) {
-        alert("Выбери ответы для всех трёх предложений!");
+    if (selects.some(function(s) { return !s || !s.value; })) {
+        alert("Выбери ответы для всех пяти предложений (А, Б, В, Г, Д)!");
         return;
     }
 
@@ -211,20 +202,26 @@ function checkTropes() {
 
     const hint = document.getElementById("tropesHint");
     if (allRight) {
-        hint.innerHTML = "✅ <strong>Идеально! Все 3 предложения определены верно.</strong><br>" + item.rule;
+        hint.innerHTML = "✅ <strong>Идеально! Все 5 предложений определены верно.</strong><br>" + item.rule;
         stat(true);
     } else {
         hint.innerHTML = "❌ <strong>Есть ошибки. Разбор:</strong><br>" + item.rule;
-        stat(false, "Задание 22 (Средства выразительности)", item.rule);
+        stat(false, "Задание 22 (ФИПИ 5×9)", item.rule);
     }
     hint.classList.remove("hidden");
 }
 
-function nextTropes() {
-    iT = (iT + 1) % tropesDB.length;
-    renderTropes();
-}
+function nextTropes() { iT = (iT + 1) % tropesDB.length; renderTropes(); }
 
+function renderMistakes() {
+    const list = document.getElementById("mistakesList");
+    list.innerHTML = mistakes.length ? mistakes.map(function(m) {
+        return "<div class='mistake-item'><b>" + m.t + "</b><p style='margin-top:4px;font-size:14px;'>" + m.r + "</p></div>";
+    }).join("") : "<p style='text-align:center;color:#64748b;'>Ошибок пока нет!</p>";
+}
+function clearMistakes() { mistakes = []; localStorage.setItem("ege_m", "[]"); document.getElementById("mistakesCount").innerText = "0"; renderMistakes(); }
+
+document.getElementById("mistakesCount").innerText = mistakes.length;
 renderStress(); renderParonym(); renderOrtho(); renderTropes();
 
 
